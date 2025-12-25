@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MechaBreak II</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #020617;
+            font-family: 'Rajdhani', sans-serif;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        /* Tier Effects */
+        @keyframes t1-entry {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Weakened T2 Glitch - Subtler than before */
+        @keyframes t2-weak-glitch {
+            0% { transform: translate(0); opacity: 1; filter: brightness(1); }
+            50% { transform: translate(-1px, 0.5px); opacity: 0.95; filter: brightness(1.1); }
+            100% { transform: translate(0); opacity: 1; filter: brightness(1); }
+        }
+
+        /* Intensified T3 Supernova - Explosive and Radiant */
+        @keyframes t3-supernova {
+            0% { transform: scale(0.8); filter: brightness(0) contrast(2); box-shadow: 0 0 0px transparent; }
+            15% { transform: scale(1.4) rotate(2deg); filter: brightness(3) contrast(1.5); box-shadow: 0 0 150px rgba(234,179,8,1); }
+            30% { transform: scale(1.2) rotate(-1deg); filter: brightness(2) contrast(1.2); }
+            45% { transform: scale(1.3); filter: brightness(2.5) contrast(1.3); box-shadow: 0 0 100px rgba(255,255,255,0.8); }
+            100% { transform: scale(1.2); filter: brightness(1.2); box-shadow: 0 0 60px rgba(234,179,8,0.5); }
+        }
+
+        /* Obvious Stat Guidance Particles */
+        @keyframes fly-to-p1-curved {
+            0% { transform: translate(0, 0) scale(4); opacity: 1; filter: blur(0px); }
+            50% { transform: translate(-300px, -100px) scale(2); opacity: 0.8; filter: blur(2px); }
+            100% { transform: translate(-650px, 0) scale(0); opacity: 0; filter: blur(8px); }
+        }
+        @keyframes fly-to-p2-curved {
+            0% { transform: translate(0, 0) scale(4); opacity: 1; filter: blur(0px); }
+            50% { transform: translate(300px, -100px) scale(2); opacity: 0.8; filter: blur(2px); }
+            100% { transform: translate(650px, 0) scale(0); opacity: 0; filter: blur(8px); }
+        }
+
+        @keyframes stat-update-pulse {
+            0% { transform: scale(1); filter: brightness(1); box-shadow: 0 0 0px transparent; }
+            50% { transform: scale(1.25); filter: brightness(2.5); box-shadow: 0 0 30px currentColor; }
+            100% { transform: scale(1); filter: brightness(1); box-shadow: 0 0 0px transparent; }
+        }
+
+        /* Combat Specific Animations */
+        @keyframes attacker-lunge-p1 {
+            0% { transform: translateX(0) scale(1.15); filter: brightness(1); }
+            20% { transform: translateX(180px) scale(1.4) rotate(5deg); filter: brightness(2.5); }
+            100% { transform: translateX(0) scale(1.15); filter: brightness(1); }
+        }
+
+        @keyframes attacker-lunge-p2 {
+            0% { transform: translateX(0) scale(1.15); filter: brightness(1); }
+            20% { transform: translateX(-180px) scale(1.4) rotate(-5deg); filter: brightness(2.5); }
+            100% { transform: translateX(0) scale(1.15); filter: brightness(1); }
+        }
+
+        @keyframes defender-recoil-p1 {
+            0% { transform: translateX(0) scale(1.15); }
+            15% { transform: translateX(-40px) scale(0.9) rotate(-3deg); filter: brightness(4); }
+            100% { transform: translateX(0) scale(1.15); filter: brightness(1); }
+        }
+
+        @keyframes defender-recoil-p2 {
+            0% { transform: translateX(0) scale(1.15); }
+            15% { transform: translateX(40px) scale(0.9) rotate(3deg); filter: brightness(4); }
+            100% { transform: translateX(0) scale(1.15); filter: brightness(1); }
+        }
+
+        @keyframes screen-shake-intense {
+            0% { transform: translate(0, 0); }
+            10% { transform: translate(-12px, -12px); }
+            20% { transform: translate(12px, 12px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        @keyframes lightning-flash {
+            0% { opacity: 1; }
+            10% { opacity: 0.5; background-color: rgba(255,255,255,0.8); }
+            20% { opacity: 1; background-color: transparent; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes damage-shake {
+            0% { transform: scale(0.2) translateY(50px); opacity: 0; }
+            15% { transform: scale(1.8) translateY(-20px); opacity: 1; }
+            100% { transform: scale(1.2) translateY(-100px); opacity: 0; }
+        }
+
+        .animate-t1-entry { animation: t1-entry 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .animate-t2-weak { animation: t2-weak-glitch 2s infinite ease-in-out; }
+        .animate-t3-supernova { animation: t3-supernova 2.2s cubic-bezier(0.19, 1, 0.22, 1) forwards; }
+
+        .animate-fly-p1 { animation: fly-to-p1-curved 1s forwards cubic-bezier(0.4, 0, 0.2, 1); }
+        .animate-fly-p2 { animation: fly-to-p2-curved 1s forwards cubic-bezier(0.4, 0, 0.2, 1); }
+        .animate-stat-pulse { animation: stat-update-pulse 0.6s ease-in-out; }
+
+        .animate-attacker-p1 { animation: attacker-lunge-p1 0.8s cubic-bezier(0.19, 1, 0.22, 1); }
+        .animate-attacker-p2 { animation: attacker-lunge-p2 0.8s cubic-bezier(0.19, 1, 0.22, 1); }
+        .animate-recoil-p1 { animation: defender-recoil-p1 0.6s ease-out; }
+        .animate-recoil-p2 { animation: defender-recoil-p2 0.6s ease-out; }
+        
+        .animate-hit-flash { animation: lightning-flash 0.6s ease-out; }
+        .animate-screen-shake { animation: screen-shake-intense 0.4s ease-in-out; }
+        .animate-damage-float { animation: damage-shake 1.5s forwards; }
+        
+        .animate-slide-left { animation: slide-in-left 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .animate-slide-right { animation: slide-in-right 1s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        .scanlines {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 255, 0, 0.06));
+            z-index: 1000;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+    <div class="scanlines"></div>
+</body>
+</html>
